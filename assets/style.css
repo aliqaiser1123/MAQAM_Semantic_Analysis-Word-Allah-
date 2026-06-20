@@ -1,0 +1,126 @@
+/* MAQAM Modern Aesthetic Theme - Light Mode */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Base Colors and Typography */
+:root {
+    --primary-color: #0078FF;
+    --secondary-color: #00D4FF;
+    --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f0f2f6 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --text-color: #1a1a1a;
+    --muted-color: #555555;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* App Background */
+.stApp {
+    background: var(--bg-gradient);
+    color: var(--text-color);
+}
+
+/* Hide Default Sidebar completely since we use top nav */
+[data-testid="collapsedControl"] {
+    display: none;
+}
+[data-testid="stSidebar"] {
+    display: none;
+}
+
+/* Top Navigation Bar overrides */
+.nav-link {
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+.nav-link:hover {
+    background-color: rgba(0,0,0,0.05) !important;
+    transform: translateY(-2px);
+}
+
+/* Glassmorphism Cards for Expanders & Containers */
+.streamlit-expanderHeader {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    padding: 10px 15px !important;
+    color: var(--text-color) !important;
+}
+
+.streamlit-expanderHeader:hover {
+    background: rgba(240, 240, 240, 0.9) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-testid="stExpanderDetails"] {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: none !important;
+    border-radius: 0 0 8px 8px !important;
+    padding: 15px !important;
+    color: var(--text-color) !important;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 30px !important;
+    padding: 0.5rem 1.5rem !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(0, 120, 255, 0.2) !important;
+}
+
+.stButton > button:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4) !important;
+}
+
+/* Inputs and Select boxes */
+.stTextInput > div > div > input,
+.stSelectbox > div > div > div {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-color) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: var(--secondary-color) !important;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.3) !important;
+}
+
+/* Dataframes / Tables */
+[data-testid="stDataFrame"] {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+}
+
+/* Headers */
+h1, h2, h3 {
+    background: -webkit-linear-gradient(45deg, #0078FF, #00D4FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700 !important;
+}
+
+/* Success / Warning Info Banners */
+[data-testid="stAlert"] {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(10px) !important;
+    border-left: 4px solid var(--primary-color) !important;
+    border-radius: 8px !important;
+    color: var(--text-color) !important;
+}
